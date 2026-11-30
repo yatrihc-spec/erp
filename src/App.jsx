@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
@@ -41,6 +41,7 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("home");
   const [flippedAppCards, setFlippedAppCards] = useState({});
+  const pendingScrollTarget = useRef(null);
 
   const toggleAppCardDirection = (id) => {
     setFlippedAppCards((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -64,8 +65,21 @@ function App() {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
-  // Scroll to top when changing views
+  // Scroll to requested section or top when changing views
   useEffect(() => {
+    const target = pendingScrollTarget.current;
+    pendingScrollTarget.current = null;
+
+    if (currentView === "home" && target && target !== "top") {
+      const timer = setTimeout(() => {
+        document.getElementById(target)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+
     window.scrollTo({
       top: 0,
       behavior: "smooth",
@@ -357,40 +371,34 @@ function App() {
     setMobileMenuOpen(false);
   };
 
-  // Go Home
-  const goHome = () => {
-    setCurrentView("home");
-    setActiveNav("home");
+  const navigateToHomeSection = (nav, sectionId) => {
+    setActiveNav(nav);
     setMobileMenuOpen(false);
+
+    if (currentView === "home") {
+      if (sectionId === "top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        document.getElementById(sectionId)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+      return;
+    }
+
+    pendingScrollTarget.current = sectionId;
+    setCurrentView("home");
   };
+
+  // Go Home
+  const goHome = () => navigateToHomeSection("home", "top");
 
   // Navigate to Applications
-  const goToApplications = () => {
-    setCurrentView("home");
-    setActiveNav("apps");
-    setMobileMenuOpen(false);
-
-    setTimeout(() => {
-      document.getElementById("apps")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }, 100);
-  };
+  const goToApplications = () => navigateToHomeSection("apps", "apps");
 
   // Navigate to Pricing
-  const goToPricing = () => {
-    setCurrentView("home");
-    setActiveNav("pricing");
-    setMobileMenuOpen(false);
-
-    setTimeout(() => {
-      document.getElementById("pricing")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }, 100);
-  };
+  const goToPricing = () => navigateToHomeSection("pricing", "pricing");
 
   // Navigate to ERP Preview
   const goToErpPreview = () => {
@@ -581,7 +589,7 @@ function App() {
         <AppDetailPage
           appId={selectedAppId}
           onSelectApp={openApp}
-          onBack={goHome}
+          onBack={goToApplications}
           onOpenTrial={openTrial}
           onOpenDemo={openDemo}
         />
