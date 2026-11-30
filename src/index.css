@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root,
+[data-theme="light"] {
+  /* =====================================================================
+     THE 7 ABYSS ("БЕЗДНА") SHADES FROM PALETTE
+     ===================================================================== */
+  --abyss-1: #021D24;
+  /* Deepest onyx abyss */
+  --abyss-2: #042933;
+  /* Dark midnight ocean */
+  --abyss-3: #063442;
+  /* Deep peacock slate */
+  --abyss-4: #093F52;
+  /* Deep steel cyan */
+  --abyss-5: #216A85;
+  /* Medium oceanic cyan */
+  --abyss-6: #65A7C2;
+  /* Bright sky cyan */
+  --abyss-7: #C7E5F2;
+  /* Ice cyan tint / pale highlight */
+
+  /* Light Mode Semantic Mapping (Pure Abyss Palette) */
+  --navy: #042933;
+  --cyan: #216A85;
+  --cyan-bright: #65A7C2;
+  --cyan-tint: #C7E5F2;
+  --pale: #eaf5fa;
+  --muted: #3d5d6d;
+  --border: rgba(9, 63, 82, 0.16);
+  --border-light: rgba(9, 63, 82, 0.09);
+  --white: #ffffff;
+
+  --bg-page: #f3f9fc;
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-card: rgba(255, 255, 255, 0.86);
+  --bg-card-hover: #042933;
+  --bg-subtle: rgba(199, 229, 242, 0.35);
+  --bg-highlight: #C7E5F2;
+
+  --text-main: #021D24;
+  --text-heading: #021D24;
+  --text-body: #063442;
+  --text-subtle: #3d5d6d;
+  --text-inverse: #ffffff;
+
+  --nav-wrap-bg: transparent;
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --nav-border: rgba(9, 63, 82, 0.14);
+  --nav-shadow: 0 16px 40px rgba(2, 29, 36, 0.08);
+  --nav-link-color: #063442;
+  --nav-link-active-bg: rgba(33, 106, 133, 0.1);
+  --nav-link-active-color: #216A85;
+  --nav-dot: #216A85;
+
+  --hero-gradient: linear-gradient(135deg, #eef6fb 0%, #ffffff 50%, #e2f1f8 100%);
+  --announcement-bg: #021D24;
+  --announcement-text: #C7E5F2;
+  --footer-bg: #021D24;
+  --footer-text: #C7E5F2;
+
+  --card-shadow: 0 10px 30px rgba(4, 41, 51, 0.06);
+  --card-shadow-hover: 0 18px 45px rgba(4, 41, 51, 0.12);
+
+  --input-bg: #fbfcfe;
+  --input-border: #d2e4ed;
+  --input-text: #021D24;
+
+  font-family: "DM Sans", sans-serif;
+  color: var(--text-body);
+  background: var(--bg-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="dark"] {
+  /* =====================================================================
+     DARK MODE SEMANTIC MAPPING (Using Abyss Palette)
+     ===================================================================== */
+  --navy: #ffffff;
+  --cyan: #65A7C2;
+  --cyan-bright: #C7E5F2;
+  --cyan-tint: rgba(101, 167, 194, 0.2);
+  --pale: #063442;
+  --muted: #8ba8b8;
+  --border: #093F52;
+  --border-light: #063442;
+  --white: #042933;
+
+  --bg-page: #021D24;
+  --bg-surface: rgba(4, 41, 51, 0.84);
+  --bg-card: rgba(4, 41, 51, 0.78);
+  --bg-card-hover: rgba(6, 52, 66, 0.9);
+  --bg-subtle: rgba(6, 52, 66, 0.6);
+  --bg-highlight: rgba(101, 167, 194, 0.18);
+
+  --text-main: #ffffff;
+  --text-heading: #ffffff;
+  --text-body: #C7E5F2;
+  --text-subtle: #8fb4c7;
+  --text-inverse: #021D24;
+
+  --nav-wrap-bg: transparent;
+  --nav-bg: rgba(10, 30, 62, 0.85);
+  --nav-border: rgba(199, 229, 242, 0.24);
+  --nav-shadow: 0 16px 40px rgba(8, 12, 34, 0.55);
+  --nav-link-color: #d8f1fa;
+  --nav-link-active-bg: rgba(50, 204, 210, 0.16);
+  --nav-link-active-color: #5eead4;
+  --nav-dot: #5eead4;
+
+  --hero-gradient: transparent;
+  --announcement-bg: rgba(16, 12, 52, 0.85);
+  --announcement-text: #d8f1fa;
+  --footer-bg: rgba(8, 16, 44, 0.88);
+  --footer-text: #d8f1fa;
+
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover: 0 18px 45px rgba(0, 0, 0, 0.65);
+
+  --input-bg: #063442;
+  --input-border: #093F52;
+  --input-text: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 105px;
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style-position: inside;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+::selection {
+  background: var(--abyss-5);
+  color: white;
+}
+
+:focus-visible {
+  outline: 3px solid var(--abyss-6);
+  outline-offset: 3px;
+}
