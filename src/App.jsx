@@ -40,12 +40,7 @@ function App() {
   const [modalTarget, setModalTarget] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("home");
-  const [flippedAppCards, setFlippedAppCards] = useState({});
   const pendingScrollTarget = useRef(null);
-
-  const toggleAppCardDirection = (id) => {
-    setFlippedAppCards((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   // Light and Dark Theme
   const [theme, setTheme] = useState(() => {
@@ -795,11 +790,10 @@ function App() {
                 return (
 
                   <article
-                    className={`app-summary-card reveal-on-scroll ${flippedAppCards[app.id] ? "grad-flipped" : ""}`}
+                    className="app-summary-card reveal-on-scroll"
                     style={{ "--stagger": idx }}
                     key={app.id}
-                    onClick={() => toggleAppCardDirection(app.id)}
-                    onDoubleClick={() => openApp(app.id)}
+                    onClick={() => openApp(app.id)}
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => {
@@ -876,6 +870,7 @@ function App() {
             <PricingSection
               onOpenTrial={openTrial}
               onOpenDemo={openDemo}
+              onSelectApp={openApp}
             />
 
           </div>

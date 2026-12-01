@@ -207,10 +207,24 @@ export function AppDetailPage({
               pkg.id === "all-apps" ||
               pkg.appIds?.includes(app.id);
 
+            const targetPlan =
+              pkg.id === "single-app"
+                ? `${app.name} (Single App)`
+                : pkg.name;
+
             return (
               <div
                 className={`pkg-tile ${isIncluded ? "included" : "excluded"}`}
                 key={pkg.id}
+                onClick={() => onOpenTrial?.(targetPlan)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onOpenTrial?.(targetPlan);
+                  }
+                }}
               >
                 <div className="pkg-tile-header">
                   <h4>{pkg.name}</h4>
@@ -239,6 +253,11 @@ export function AppDetailPage({
                 </div>
 
                 <p className="pkg-tile-desc">{pkg.tagline}</p>
+
+                <div className="pkg-tile-action">
+                  <span>{pkg.ctaText || `Start ${trialDays}-Day Trial`}</span>
+                  <ArrowRight size={13} />
+                </div>
               </div>
             );
           })}

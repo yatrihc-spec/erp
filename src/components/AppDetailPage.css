@@ -441,11 +441,15 @@
     border-radius: 10px;
     background: var(--bg-surface);
     transition: 0.25s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
 }
 
 .pkg-tile:hover {
     transform: translateY(-4px);
     box-shadow: var(--card-shadow-hover);
+    border-color: var(--cyan);
 }
 
 .pkg-tile.included {
@@ -510,6 +514,24 @@
     color: var(--muted);
     font-size: 11px;
     line-height: 1.7;
+    flex: 1;
+}
+
+.pkg-tile-action {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+}
+
+.pkg-tile:hover .pkg-tile-action svg {
+    transform: translateX(3px);
+    transition: transform 0.2s ease;
 }
 
 /* Connected applications */

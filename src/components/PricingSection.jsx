@@ -16,7 +16,7 @@ import {
 } from "../config/erpConfig";
 import * as LucideIcons from "lucide-react";
 
-export function PricingSection({ onOpenTrial }) {
+export function PricingSection({ onOpenTrial, onSelectApp }) {
   const [billingCycle, setBillingCycle] = useState("Yearly");
   const [userCount, setUserCount] = useState(10);
   const [expandedFaq, setExpandedFaq] = useState(null);
@@ -201,9 +201,17 @@ export function PricingSection({ onOpenTrial }) {
 
             return (
               <div
-                className={`per-app-card ${flippedCards[`per-${app.id}`] ? "grad-flipped" : ""}`}
+                className="per-app-card"
                 key={app.id}
-                onClick={() => toggleCardDirection(`per-${app.id}`)}
+                onClick={() => onSelectApp?.(app.id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelectApp?.(app.id);
+                  }
+                }}
               >
                 <div className="per-app-card-left">
                   <span
